@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Көпфункционалды Валюта Конвертері</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #020617 100%);
+        }
+    </style>
+</head>
+<body class="min-h-screen text-slate-100 flex items-center justify-center p-4 md:p-8 antialiased">
+
+    <div class="w-full max-w-4xl bg-white/[0.03] border border-white/10 backdrop-blur-2xl rounded-3xl p-6 md:p-8 shadow-2xl grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        
+        <div class="lg:col-span-7 flex flex-col justify-between">
+            <div>
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="p-3 bg-emerald-500/10 border border-emerald-500/20 rounded-2xl text-emerald-400">
+                        <i class="fa-solid fa-money-bill-transfer text-2xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl md:text-2xl font-bold tracking-tight text-white">Валюта айырбастау</h1>
+                        <p class="text-xs text-slate-400">Теңгені шетелдік валюталарға лезде аударыңыз</p>
+                    </div>
+                </div>
+
+                <div class="bg-slate-950/50 border border-white/5 rounded-2xl p-4 mb-6 focus-within:ring-2 focus-within:ring-emerald-500 transition-all">
+                    <div class="flex justify-between items-center mb-1">
+                        <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Енгізілетін сома (KZT)</span>
+                        <span class="text-xs text-slate-500 flex items-center gap-1">
+                            <img src="https://flagcdn.com/w20/kz.png" alt="KZ" class="rounded-sm"> Қазақстан
+                        </span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span class="text-2xl font-bold text-slate-300">₸</span>
+                        <input type="number" id="kzt-input" placeholder="0.00" value="10000" min="0"
+                            class="w-full bg-transparent text-2xl md:text-3xl font-bold text-white placeholder-slate-600 focus:outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none">
+                    </div>
+                </div>
+
+                <div class="space-y-3">
+                    <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider block mb-1">Айырбасталған сома:</span>
+                    
+                    <div class="bg-white/[0.02] border border-white/5 rounded-xl p-3.5 flex items-center justify-between hover:bg-white/[0.04] transition-all">
+                        <div class="flex items-center gap-3">
+                            <img src="https://flagcdn.com/w40/us.png" alt="US" class="w-8 h-5 object-cover rounded shadow-sm">
+                            <div>
+                                <span class="font-bold text-sm block text-white">USD</span>
+                                <span class="text-xs text-slate-400">АҚШ Доллары</span>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <span id="res-usd" class="text-xl font-bold text-emerald-400">0.00</span>
+                            <span class="text-xs text-slate-300 block font-medium">$</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-white/[0.02] border border-white/5 rounded-xl p-3.5 flex items-center justify-between hover:bg-white/[0.04] transition-all">
+                        <div class="flex items-center gap-3">
+                            <img src="https://flagcdn.com/w40/eu.png" alt="EU" class="w-8 h-5 object-cover rounded shadow-sm">
+                            <div>
+                                <span class="font-bold text-sm block text-white">EUR</span>
+                                <span class="text-xs text-slate-400">Еуропа Валютасы</span>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <span id="res-eur" class="text-xl font-bold text-blue-400">0.00</span>
+                            <span class="text-xs text-slate-300 block font-medium">€</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-white/[0.02] border border-white/5 rounded-xl p-3.5 flex items-center justify-between hover:bg-white/[0.04] transition-all">
+                        <div class="flex items-center gap-3">
+                            <img src="https://flagcdn.com/w40/ru.png" alt="RU" class="w-8 h-5 object-cover rounded shadow-sm">
+                            <div>
+                                <span class="font-bold text-sm block text-white">RUB</span>
+                                <span class="text-xs text-slate-400">Ресей Рублі</span>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <span id="res-rub" class="text-xl font-bold text-amber-500">0.00</span>
+                            <span class="text-xs text-slate-300 block font-medium">₽</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-[11px] text-slate-500 mt-6 pt-4 border-t border-white/5 flex justify-between items-center">
+                <span>Есептеулер лезде орындалады</span>
+                <span><i class="fa-solid fa-shield-halved text-emerald-500"></i> Қауіпсіз есептеу</span>
+            </div>
+        </div>
+
+        <div class="lg:col-span-5 bg-white/[0.02] border border-white/5 rounded-2xl p-5 flex flex-col justify-between">
+            <div>
+                <h3 class="text-sm font-semibold text-white mb-4 flex items-center gap-2">
+                    <i class="fa-solid fa-sliders text-emerald-400"></i> Ағымдағы курстар (KZT)
+                </h3>
+                
+                <p class="text-xs text-slate-400 mb-4 leading-relaxed">
+                    Төменде 1 шетелдік валютаның теңгеге шаққандағы құны көрсетілген. Қажет болса, өзгерте аласыз:
+                </p>
+
+                <div class="space-y-3">
+                    <div>
+                        <label class="text-[11px] text-slate-400 block mb-1">1 USD құны (₸):</label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-500 text-xs">$</span>
+                            <input type="number" id="rate-usd" value="482.50" step="0.1"
+                                class="w-full bg-slate-950/40 border border-white/10 rounded-xl pl-7 pr-3 py-1.5 text-sm text-slate-200 font-semibold focus:outline-none focus:border-emerald-500 transition-colors">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="text-[11px] text-slate-400 block mb-1">1 EUR құны (₸):</label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-500 text-xs">€</span>
+                            <input type="number" id="rate-eur" value="521.80" step="0.1"
+                                class="w-full bg-slate-950/40 border border-white/10 rounded-xl pl-7 pr-3 py-1.5 text-sm text-slate-200 font-semibold focus:outline-none focus:border-emerald-500 transition-colors">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="text-[11px] text-slate-400 block mb-1">1 RUB құны (₸):</label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-500 text-xs">₽</span>
+                            <input type="number" id="rate-rub" value="5.25" step="0.01"
+                                class="w-full bg-slate-950/40 border border-white/10 rounded-xl pl-7 pr-3 py-1.5 text-sm text-slate-200 font-semibold focus:outline-none focus:border-emerald-500 transition-colors">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <button onclick="resetRates()" 
+                class="w-full mt-6 py-2 px-3 bg-white/5 hover:bg-white/10 border border-white/5 hover:border-white/10 text-xs font-semibold text-slate-300 rounded-xl transition-all flex items-center justify-center gap-1.5">
+                <i class="fa-solid fa-rotate-left"></i> Әдепкі курстарды қайтару
+            </button>
+        </div>
+
+    </div>
+
+    <script>
+        // Әдепкі нақты тұрақты курстар (Бастапқы мән)
+        const defaultRates = {
+            usd: 482.50,
+            eur: 521.80,
+            rub: 5.25
+        };
+
+        // DOM элементтерін алу
+        const kztInput = document.getElementById('kzt-input');
+        const rateUsd = document.getElementById('rate-usd');
+        const rateEur = document.getElementById('rate-eur');
+        const rateRub = document.getElementById('rate-rub');
+
+        const resUsd = document.getElementById('res-usd');
+        const resEur = document.getElementById('res-eur');
+        const resRub = document.getElementById('res-rub');
+
+        // ЕСЕПТЕУ ФУНКЦИЯСЫ
+        function convertCurrency() {
+            // Енгізілген соманы алу (егер бос болса немесе 0-ден кіші болса 0 деп есептейміз)
+            const kztAmount = parseFloat(kztInput.value) || 0;
+
+            // Ағымдағы курстарды алу
+            const usdPrice = parseFloat(rateUsd.value) || defaultRates.usd;
+            const eurPrice = parseFloat(rateEur.value) || defaultRates.eur;
+            const rubPrice = parseFloat(rateRub.value) || defaultRates.rub;
+
+            // Формула: Шетел валютасы = Теңге сомасы / Валюта курсы
+            const totalUsd = kztAmount / usdPrice;
+            const totalEur = kztAmount / eurPrice;
+            const totalRub = kztAmount / rubPrice;
+
+            // Нәтижелерді экранға шығару (үтірден кейін 2 таңба қалдыру)
+            resUsd.innerText = totalUsd.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            resEur.innerText = totalEur.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            resRub.innerText = totalRub.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+
+        // Курстарды әдепкі мәніне қайтару
+        function resetRates() {
+            rateUsd.value = defaultRates.usd;
+            rateEur.value = defaultRates.eur;
+            rateRub.value = defaultRates.rub;
+            convertCurrency();
+        }
+
+        // Оқиғаларды бақылау (Пайдаланушы сан жазған сәтте лезде есептейді)
+        kztInput.addEventListener('input', convertCurrency);
+        rateUsd.addEventListener('input', convertCurrency);
+        rateEur.addEventListener('input', convertCurrency);
+        rateRub.addEventListener('input', convertCurrency);
+
+        // Сайт алғаш ашылғанда бір рет автоматты түрде есептеп тұруы үшін
+        convertCurrency();
+    </script>
+</body>
+</html>
